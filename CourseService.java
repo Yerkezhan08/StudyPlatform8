@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -10,11 +11,22 @@ public class CourseService {
         lessons.add(lesson);
     }
 
-    public List<Lesson> getSortedLessons() {
-        lessons.sort(Comparator.comparing(Lesson::getTitle));
-        return lessons;
+    // Сабақтарды бастапқы қосылған ретімен алу
+    public List<Lesson> getAllLessons() {
+        return new ArrayList<>(lessons);
     }
 
+    // Сабақтарды аты бойынша сұрыптау
+    public List<Lesson> getSortedLessons() {
+        List<Lesson> sorted = new ArrayList<>(lessons);
+        sorted.sort(Comparator.comparing(
+            Lesson::getTitle,
+            String.CASE_INSENSITIVE_ORDER
+        ));
+        return sorted;
+    }
+
+    // Аяқталған сабақтарды алу
     public List<Lesson> getCompletedLessons() {
         List<Lesson> completed = new ArrayList<>();
 
@@ -27,19 +39,20 @@ public class CourseService {
         return completed;
     }
 
+    // Курс прогресін есептеу
     public int getProgressPercent() {
-    if (lessons.isEmpty()) {
-        return 0;
-    }
-
-    int completedCount = 0;
-
-    for (Lesson lesson : lessons) {
-        if (lesson.isCompleted()) {
-            completedCount++;
+        if (lessons.isEmpty()) {
+            return 0;
         }
-    }
 
-    return completedCount * 100 / lessons.size();
-}
+        int completedCount = 0;
+
+        for (Lesson lesson : lessons) {
+            if (lesson.isCompleted()) {
+                completedCount++;
+            }
+        }
+
+        return completedCount * 100 / lessons.size();
+    }
 }
