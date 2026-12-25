@@ -53,6 +53,6 @@ public class CourseService {
             }
         }
 
-        return completedCount * 100 / lessons.size();
+        return (int) Math.round((double) completedCount * 100 / lessons.size());
     }
 }
